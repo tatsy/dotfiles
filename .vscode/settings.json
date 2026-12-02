@@ -1,20 +1,16 @@
 {
   // Color theme
-  "workbench.colorTheme": "Ayu Mirage Bordered",
-  "workbench.iconTheme": "material-icon-theme",
-  "workbench.colorCustomizations": {
-    "editorWhitespace.foreground": "#656565"
-  },
+  "workbench.colorTheme": "Tokyo Night",
   // Editor
+  "editor.fontSize": 12,
   "editor.wordWrap": "on",
+  "editor.rulers": [80, 120],
+  "editor.renderWhitespace": "trailing",
   "editor.fontFamily": "Cica, 'FiraCode Nerd Font', Consolas, 'Courier New', monospace",
   "editor.bracketPairColorization.enabled": true,
   "editor.guides.bracketPairs": "active",
   "editor.useTabStops": false,
   "editor.tabSize": 4,
-  "[markdown][latex][bibtex]": {
-    "editor.tabSize": 2
-  },
   "[html][css][javascript][typescript][coffeescript][json][yaml][vue][jsonc]": {
     "editor.tabSize": 2,
     "editor.defaultFormatter": "esbenp.prettier-vscode",
@@ -28,7 +24,8 @@
   // TOML
   "[toml]": {
     "editor.tabSize": 2,
-    "editor.defaultFormatter": "tamasfe.even-better-toml"
+    "editor.defaultFormatter": "tamasfe.even-better-toml",
+    "editor.formatOnSave": true
   },
   "evenBetterToml.formatter.allowedBlankLines": -1,
   "evenBetterToml.formatter.columnWidth": 120,
@@ -38,12 +35,21 @@
   // Explorer
   "files.eol": "\n",
   "files.insertFinalNewline": true,
-  "workbench.tree.indent": 32,
+  "workbench.tree.indent": 28,
   "files.exclude": {
     "**/.git": true,
     "**/.svn": true,
     "**/.DS_Store": true,
     "**/._*": true
+  },
+  "files.watcherExclude": {
+    "**/.git/objects/**": true,
+    "**/.git/subtree-cache/**": true,
+    "**/.hg/store/**": true,
+    "**/node_modules/**": true,
+    "**/.venv/**": true,
+    "**/.pytest_cache/**": true,
+    "**/.ruff_cache/**": true
   },
   // Terminal
   "terminal.integrated.profiles.windows": {
@@ -54,13 +60,13 @@
   },
   "terminal.integrated.defaultProfile.windows": "pwsh",
   "terminal.integrated.profiles.osx": {
-    "fish": {
-      "path": "/opt/homebrew/bin/fish",
+    "zsh": {
+      "path": "/bin/zsh",
       "args": ["-l"],
       "icon": "terminal-bash"
     }
   },
-  "terminal.integrated.defaultProfile.osx": "fish",
+  "terminal.integrated.defaultProfile.osx": "zsh",
   "terminal.integrated.fontFamily": "Cica, 'FiraCode Nerd Font', 'MesloLGS NF', monospace",
   "terminal.integrated.tabs.enabled": true,
   // Git
@@ -94,22 +100,36 @@
     "editor.tabSize": 4,
     "editor.formatOnSave": true,
     "editor.formatOnType": false,
-    "editor.defaultFormatter": "ms-python.black-formatter",
+    "editor.defaultFormatter": "charliermarsh.ruff",
     "editor.codeActionsOnSave": {
-      "source.organizeImports": "always"
+      "source.organizeImports.ruff": "explicit",
+      "source.organizeImports.isort": "never"
     }
   },
+  "ruff.enable": true,
+  "ruff.lint.enable": true,
+  "ruff.configurationPreference": "filesystemFirst",
+  "ty.diagnosticMode": "workspace",
+  "ty.disableLanguageServices": false,
+  "ty.inlayHints.callArgumentNames": true,
+  "ty.inlayHints.variableTypes": false,
   // Jupyter notebook
+  "notebook.lineNumbers": "on",
   "notebook.cellToolbarLocation": {
     "default": "right",
     "jupyter-notebook": "left"
   },
-  "notebook.lineNumbers": "on",
-  "jupyter.askForKernelRestart": false,
+  "notebook.formatOnSave.enabled": true,
+  "notebook.formatOnCellExecution": true,
+  "notebook.codeActionsOnSave": {
+    "notebook.source.organizeImports": "explicit"
+  },
   // LaTeX
   "[latex][bibtex]": {
+    "editor.tabSize": 2,
     "editor.renderWhitespace": "all",
-    "editor.formatOnSave": true
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "James-Yu.latex-workshop"
   },
   "latex-workshop.view.pdf.viewer": "tab",
   "latex-workshop.view.pdf.zoom": "page-width",
@@ -142,65 +162,5 @@
     "-c=%DIR%/",
     "-y=defaultIndent: '%INDENT%'",
     "%TMPFILE%"
-  ],
-  // Spell checker
-  "cSpell.userWords": [
-    "anisotropic",
-    "backpropagation",
-    "bijective",
-    "binarization",
-    "binarize",
-    "bssrdfs",
-    "convolutional",
-    "convolve",
-    "dataset",
-    "demosaicing",
-    "diagonality",
-    "discretization",
-    "discretize",
-    "discretized",
-    "discretizing",
-    "downscaled",
-    "exitant",
-    "gabor",
-    "homeomorphic",
-    "homography",
-    "invertibility",
-    "isosurface",
-    "lambertian",
-    "microfacet",
-    "multiview",
-    "nonconvex",
-    "nonnegativity",
-    "parallelizable",
-    "perceptron",
-    "polyline",
-    "polylines",
-    "posedness",
-    "precompute",
-    "pretrained",
-    "pretraining",
-    "pseudocode",
-    "quadrangulation",
-    "rasterized",
-    "rasterizing",
-    "recentered",
-    "representability",
-    "reprojected",
-    "reprojecting",
-    "resampled",
-    "resampling",
-    "softmax",
-    "spectralon",
-    "stereopsis",
-    "stereovision",
-    "subproblems",
-    "thresholding",
-    "unclarities",
-    "unclarity",
-    "unduplicated",
-    "upsampling",
-    "voxel",
-    "voxels"
   ]
 }

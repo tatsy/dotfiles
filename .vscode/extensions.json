@@ -1,10 +1,9 @@
 {
   "recommendations": [
     // General
+    "enkia.tokyo-night",
     "ms-vscode-remote.remote-ssh",
-    // Theme
-    "teabyii.ayu",
-    "PKief.material-icon-theme",
+    "ms-vscode-remote.remote-containers",
     // C/C++
     "ms-vscode.cpptools",
     "ms-vscode.cpptools-themes",
@@ -13,12 +12,10 @@
     // Python
     "ms-python.python",
     "ms-python.vscode-pylance",
-    "ms-python.black-formatter",
-    "ms-python.isort",
     "ms-python.debugpy",
-    "ms-python.flake8",
-    "ms-python.mypy-type-checker",
-    "eeyore.yapf",
+    "ms-python.black-formatter",
+    "charliermarsh.ruff",
+    "astral-sh.ty",
     // Jupyter notebook
     "ms-toolsai.jupyter",
     // HTML/CSS
@@ -29,6 +26,9 @@
     "DavidAnson.vscode-markdownlint",
     "shd101wyy.markdown-preview-enhanced",
     // LaTeX
-    "James-Yu.latex-workshop"
+    "James-Yu.latex-workshop",
+    // Text
+    "tamasfe.even-better-toml",
+    "davidanson.vscode-markdownlint"
   ]
 }
