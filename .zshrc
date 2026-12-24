@@ -124,8 +124,8 @@ if (( $+commands[ghq] && $+commands[fzf] )); then
         local selected
         selected=$(ghq list -p | fzf --query "$LBUFFER")
 
-        if [[ -n "$ghq_select_dir" ]]; then
-            cd -- "$ghq_select_dir"
+        if [[ -n "$selected" ]]; then
+            cd -- "$selected"
         fi
 
         zle reset-prompt
