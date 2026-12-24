@@ -30,7 +30,7 @@ vim.opt.list = true
 vim.opt.number = true
 vim.opt.listchars = { tab = "»-", trail = "-", eol = "↲", extends = "»", precedes = "«", nbsp = "␣" }
 
-vim.opt.ambiwidth = "double"
+vim.opt.ambiwidth = "single"
 if vim.fn.has("path_extra") == 1 then
     vim.opt.tags:append({ ".tags", "tags" })
 end

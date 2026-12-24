@@ -97,23 +97,32 @@ fi
 # Zsh auto-suggest
 export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=60'
 
-# Peco
-if (( $+commands[peco] )); then
-    function peco-history-selection() {
-        BUFFER=$(fc -lnr 1 | awk '!a[$0]++' | peco)
-        CURSOR=$#BUFFER
+# fzf
+if (( $+commands[fzf] )); then
+    export FZF_DEFAULT_OPTS='--height=40% --reverse --border'
+
+    function fzf-history-selection() {
+        local selected
+        selected=$(fc -lnr 1 | awk '!a[$0]++' |
+            fzf --no-sort --query "$LBUFFER")
+
+        if [[ -n "$selected" ]]; then
+            BUFFER="$selected"
+            CURSOR=$#BUFFER
+        fi
+
         zle reset-prompt
     }
 
-    zle -N peco-history-selection
-    bindkey '^R' peco-history-selection
+    zle -N fzf-history-selection
+    bindkey '^R' fzf-history-selection
 fi
 
 # GHQ
-if (( $+commands[ghq] && $+commands[peco] )); then
+if (( $+commands[ghq] && $+commands[fzf] )); then
     function ghq-list-search() {
-        local ghq_select_dir
-        ghq_select_dir=$(ghq list -p | peco --query "$LBUFFER")
+        local selected
+        selected=$(ghq list -p | fzf --query "$LBUFFER")
 
         if [[ -n "$ghq_select_dir" ]]; then
             cd -- "$ghq_select_dir"
