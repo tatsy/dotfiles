@@ -67,9 +67,12 @@ fi
 
 # Aliases
 if (( $+commands[eza] )); then
-    alias ls='eza'
-    alias la='eza -la'
-    alias ll='eza -la --git'
+    alias ls='eza --group-directories-first'
+    alias la='eza -la --group-directories-first'
+    alias ll='eza -la --git --group-directories-first --time-style=long-iso'
+    alias lt='eza -T -L 2 --git-ignore'
+    alias lr='eza -l --git-repos -D'
+    alias lm='eza -la --sort=modified --time-style=relative'
 else
     case "$OSTYPE" in
         darwin*)
